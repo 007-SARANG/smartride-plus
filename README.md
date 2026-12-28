@@ -2,6 +2,33 @@
 
 SmartRide+ is a public-transport planning prototype built for the MLSC Hackathon 2025. It combines local Delhi GTFS static data with a Next.js interface. The bus feed currently uses generated positions and occupancy values; it does not provide verified live vehicle tracking.
 
+## Where the map data comes from
+
+```mermaid
+flowchart TD
+    F[Delhi GTFS files] --> P[Parse route and stop labels]
+    P --> B[Next.js buses API]
+    S[Simulated vehicle states] --> B
+    B --> U[Transit interface]
+    G[Google Places] -->|Key configured| N[Nearby places API]
+    M[Mock locations] -->|No key| N
+    N --> U
+    style S fill:#fef3c7,stroke:#b45309,color:#78350f
+    style M fill:#fef3c7,stroke:#b45309,color:#78350f
+    style F fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+```
+
+### Sample departure board · simulation
+
+These two initial Delhi records come from the [bus simulator](src/app/api/buses/route.ts). Each bar shows occupied capacity rounded to the nearest tenth. The counts are exact for the initial records.
+
+| Bus · route | Next stop | Occupancy | Simulated ETA |
+| --- | --- | --- | ---: |
+| DL-001 · 764 | Connaught Place | `██████░░░░` 30 / 50 | 3 min |
+| DL-002 · 534 | Red Fort | `████████░░` 38 / 50 | 4 min |
+
+The simulator can change these values on subsequent requests. The [static stop list](gtfs/stops.txt) supplies geographic reference data. Neither the board nor the moving markers establish real bus arrivals.
+
 ## Walk through the prototype
 
 1. [Run the app locally](#run-locally) and browse a Delhi route. The stops and route information come from the [bundled GTFS feed](gtfs/).
