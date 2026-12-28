@@ -2,6 +2,14 @@
 
 SmartRide+ is a public-transport planning prototype built for the MLSC Hackathon 2025. It combines local Delhi GTFS static data with a Next.js interface. The bus feed currently uses generated positions and occupancy values; it does not provide verified live vehicle tracking.
 
+## Walk through the prototype
+
+1. [Run the app locally](#run-locally) and browse a Delhi route. The stops and route information come from the [bundled GTFS feed](gtfs/).
+2. Compare those stops with the moving buses. Positions, arrival estimates and crowd levels are generated for the demo. They cannot tell you when a real bus will arrive.
+3. Check the emergency service configuration before demonstrating nearby places. Without a Google Places key, the fallback shows mock locations in San Francisco, even when exploring Delhi.
+
+[Architecture](#architecture) · [Build checks](#checks) · [Integration gaps](#limitations-and-next-steps)
+
 ## Status
 
 | Area | Status |
